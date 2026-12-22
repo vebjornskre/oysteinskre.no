@@ -491,6 +491,13 @@ html.is-arriving::before { content: ""; position: fixed; inset: 0; z-index: 890;
 .timeline .year { grid-row: 1 / span 20; font: 400 1.4rem/1.25 var(--serif); color: var(--sage-dark); font-variant-numeric: lining-nums; }
 .timeline .item { grid-column: 2; font-size: 1rem; line-height: 1.55; margin-bottom: 6px; }
 .timeline .item b { font-weight: 600; }
+/* Eldre konserter: en liten linje nederst i «Oratorium & konsert» */
+.earlier { border-top: 1px solid rgba(86, 102, 74, .16); }
+.earlier summary { display: inline-block; padding: 14px 0; font-size: .92rem; color: var(--ink-soft); cursor: pointer; list-style: none; }
+.earlier summary::-webkit-details-marker { display: none; }
+.earlier summary::after { content: "+"; margin-left: .5em; }
+.earlier[open] summary::after { content: "–"; }
+.earlier summary:hover { text-decoration: underline; text-underline-offset: 4px; }
 .tags { font-family: var(--serif); font-size: clamp(1.15rem, 1.7vw, 1.4rem); line-height: 1.6; }
 .tags span:not(:last-child)::after { content: " / "; color: var(--sage); }
 

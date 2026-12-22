@@ -747,7 +747,7 @@
     const tl = (rows) => rows.map((r) => `<li><div class="year">${esc(r.year || r.years)}</div>${(r.items || [r.text]).map((t) => `<div class="item">${t}</div>`).join("")}</li>`).join("");
     const tags = (a) => a.map((t) => `<span>${esc(t)}</span>`).join("");
     const set = (id, html) => { const el = $("#" + id, main); if (el) el.innerHTML = html; };
-    set("cv-edu", tl(C.education)); set("cv-opera", tl(C.opera)); set("cv-oratorio", tl(C.oratorio));
+    set("cv-edu", tl(C.education)); set("cv-opera", tl(C.opera)); set("cv-oratorio", tl(C.oratorio)); set("cv-earlier", tl(C.earlier || []));
     set("cv-conductors", tags(C.conductors)); set("cv-ensembles", tags(C.ensembles));
     set("cv-orarep", tags(C.oratorioRepertoire)); set("cv-songrep", tags(C.songRepertoire));
   }

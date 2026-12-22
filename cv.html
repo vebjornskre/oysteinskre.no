@@ -42,6 +42,11 @@
     .row .y { font-family: "Bodoni Moda", Didot, serif; color: #5d6d50; font-size: 11pt; }
     .row .it + .it { margin-top: 1mm; }
     .tags { font-size: 9.5pt; color: #4a4f46; }
+    .earlier { font-size: 8.5pt; line-height: 1.4; color: #4a4f46; }
+    .earlier h2 { font-size: 12pt; margin: 6mm 0 2mm; padding-bottom: 1mm; }
+    .earlier .row { margin-bottom: 1.2mm; }
+    .earlier .row .y { font-size: 9pt; }
+    .earlier .row .it + .it { margin-top: .3mm; }
     p.intro { margin: 0 0 2mm; }
     .bar { position: fixed; top: 16px; right: 16px; }
     .bar button { font: inherit; background: #93a284; color: #fff; border: 0; padding: 10px 18px; border-radius: 3px; cursor: pointer; letter-spacing: .1em; text-transform: uppercase; font-size: 9pt; }
@@ -67,6 +72,7 @@
     <h2>Oratorium &amp; konsert</h2><div id="oratorio"></div>
     <h2>Dirigenter (utvalg)</h2><div class="tags" id="cond"></div>
     <h2>Repertoar (utvalg)</h2><div class="tags" id="rep"></div>
+    <section class="earlier"><h2>Tidligere konserter</h2><div id="earlier"></div></section>
   </div>
 
   <script src="js/data.js"></script>
@@ -84,6 +90,7 @@
       document.getElementById('edu').innerHTML = rows(C.education);
       document.getElementById('opera').innerHTML = rows(C.opera);
       document.getElementById('oratorio').innerHTML = rows(C.oratorio);
+      document.getElementById('earlier').innerHTML = rows(C.earlier);
       document.getElementById('cond').textContent = C.conductors.join(' · ');
       document.getElementById('rep').textContent = C.oratorioRepertoire.concat(C.songRepertoire).join(' · ');
       document.getElementById('contact').innerHTML = 'E-post: <a href="mailto:' + S.email + '">' + S.email + '</a> · Telefon: ' + S.phone;
