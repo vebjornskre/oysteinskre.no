@@ -1,10 +1,87 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://oysteinskre.no/</loc></url>
-  <url><loc>https://oysteinskre.no/bio.html</loc></url>
-  <url><loc>https://oysteinskre.no/media.html</loc></url>
-  <url><loc>https://oysteinskre.no/booking.html</loc></url>
-  <url><loc>https://oysteinskre.no/presse.html</loc></url>
-  <url><loc>https://oysteinskre.no/kontakt.html</loc></url>
-  <url><loc>https://oysteinskre.no/cv.html</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://oysteinskre.no/</loc>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://oysteinskre.no/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oysteinskre.no/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oysteinskre.no/"/>
+  </url>
+  <url>
+    <loc>https://oysteinskre.no/en/</loc>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://oysteinskre.no/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oysteinskre.no/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oysteinskre.no/"/>
+  </url>
+  <url>
+    <loc>https://oysteinskre.no/bio.html</loc>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://oysteinskre.no/bio.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oysteinskre.no/en/bio.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oysteinskre.no/bio.html"/>
+  </url>
+  <url>
+    <loc>https://oysteinskre.no/en/bio.html</loc>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://oysteinskre.no/bio.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oysteinskre.no/en/bio.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oysteinskre.no/bio.html"/>
+  </url>
+  <url>
+    <loc>https://oysteinskre.no/media.html</loc>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://oysteinskre.no/media.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oysteinskre.no/en/media.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oysteinskre.no/media.html"/>
+  </url>
+  <url>
+    <loc>https://oysteinskre.no/en/media.html</loc>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://oysteinskre.no/media.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oysteinskre.no/en/media.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oysteinskre.no/media.html"/>
+  </url>
+  <url>
+    <loc>https://oysteinskre.no/booking.html</loc>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://oysteinskre.no/booking.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oysteinskre.no/en/booking.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oysteinskre.no/booking.html"/>
+  </url>
+  <url>
+    <loc>https://oysteinskre.no/en/booking.html</loc>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://oysteinskre.no/booking.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oysteinskre.no/en/booking.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oysteinskre.no/booking.html"/>
+  </url>
+  <url>
+    <loc>https://oysteinskre.no/presse.html</loc>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://oysteinskre.no/presse.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oysteinskre.no/en/presse.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oysteinskre.no/presse.html"/>
+  </url>
+  <url>
+    <loc>https://oysteinskre.no/en/presse.html</loc>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://oysteinskre.no/presse.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oysteinskre.no/en/presse.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oysteinskre.no/presse.html"/>
+  </url>
+  <url>
+    <loc>https://oysteinskre.no/kontakt.html</loc>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://oysteinskre.no/kontakt.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oysteinskre.no/en/kontakt.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oysteinskre.no/kontakt.html"/>
+  </url>
+  <url>
+    <loc>https://oysteinskre.no/en/kontakt.html</loc>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://oysteinskre.no/kontakt.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oysteinskre.no/en/kontakt.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oysteinskre.no/kontakt.html"/>
+  </url>
+  <url>
+    <loc>https://oysteinskre.no/cv.html</loc>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://oysteinskre.no/cv.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oysteinskre.no/en/cv.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oysteinskre.no/cv.html"/>
+  </url>
+  <url>
+    <loc>https://oysteinskre.no/en/cv.html</loc>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://oysteinskre.no/cv.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oysteinskre.no/en/cv.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oysteinskre.no/cv.html"/>
+  </url>
 </urlset>

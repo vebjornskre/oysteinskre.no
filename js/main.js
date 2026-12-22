@@ -24,6 +24,28 @@
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const frames = (n = 2) => new Promise((r) => { const f = () => (n-- > 0 ? requestAnimationFrame(f) : r()); f(); });
 
+  /* ---------------- Språk ----------------
+     De engelske sidene ligger i mappen en/ og har <html lang="en">.
+     tr("norsk") gir engelsk tekst der. L(obj, "title") bruker titleEn hvis den finnes. */
+  const EN = /^en/i.test(root.lang), BASE = EN ? "../" : "";
+  const HOME = new URL(BASE || "./", location.href).pathname; // mappen nettsiden ligger i
+  const isEn = (url) => url.pathname.startsWith(HOME + "en/");
+  const ENGLISH = {
+    "Hjem": "Home", "Lyd/Bilde": "Media", "Lyd": "Audio", "Bilder": "Photos", "Presse": "Press", "Bryllup": "Weddings", "Begravelse & minnestund": "Funerals & memorials",
+    "Jubileum & selskap": "Anniversaries & parties", "Konsert & oratorium": "Concerts & oratorios", "Julekonsert": "Christmas concerts", "Send forespørsel": "Send an enquiry", "Kontakt": "Contact",
+    "til forsiden": "to the home page", "Hovedmeny": "Main menu", "Bunnmeny": "Footer menu", "Meny": "Menu", "Språk": "Language", "E-post": "Email", "Tlf": "Phone", "Til toppen": "Back to top",
+    "Bildevisning": "Image viewer", "Forrige": "Previous", "Neste": "Next", "Lukk": "Close", "av": "of", "Vis stort": "Enlarge", "bilde": "image", "som": "as",
+    "Kopiert": "Copied", "Kort bio kopiert": "Short bio copied", "Kunne ikke kopiere": "Could not copy", "YouTube-video": "YouTube video", "Spill av": "Play",
+    "Flere opptak på YouTube": "More recordings on YouTube", "Gå til kanalen": "Visit the channel", "Forrige sitat": "Previous quote", "Neste sitat": "Next quote", "Terningkast": "Dice rating",
+    "Henvendelse": "Enquiry", "Sender …": "Sending …", "Takk! Meldingen er sendt – du hører fra meg snart.": "Thank you! Your message has been sent – I will be in touch soon.", "Melding sendt": "Message sent",
+    "Noe gikk galt. Send gjerne e-post direkte til ": "Something went wrong. Please email me directly at ", "E-postprogrammet ditt åpnes med meldingen ferdig utfylt.": "Your email program will open with the message filled in.",
+    "Navn": "Name", "Telefon": "Phone", "Anledning": "Occasion", "Dato": "Date", "Sted": "Place", "Emne": "Subject", "Melding": "Message"
+  };
+  const tr = (s) => (EN && ENGLISH[s]) || s;
+  const L = (o, k) => (EN ? String(o[k + "En"] ?? o[k] ?? "").replace(/«/g, "“").replace(/»/g, "”") : o[k] || "");
+  const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  const day = (s) => (EN ? String(s).replace(/^(\d+)\.(\d+)\.(\d{4})$/, (_, d, m, y) => `${+d} ${MONTHS[m - 1]} ${y}`) : s); // 15.09.2012 → 15 September 2012
+
   /* ---------------- Ikoner ---------------- */
   const I = {
     youtube: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>',
@@ -76,26 +98,36 @@
      ===================================================================== */
   const hasAudio = (S.audio || []).length > 0; // uten opptak skjules LYD-delen
   const NAV = [
-    { label: "Hjem", href: "index.html", id: "hjem" },
+    { label: tr("Hjem"), href: "index.html", id: "hjem" },
     { label: "Bio", href: "bio.html", id: "bio" },
-    { label: "Lyd/Bilde", href: "media.html", id: "media", children: [
+    { label: tr("Lyd/Bilde"), href: "media.html", id: "media", children: [
       { label: "Video", href: "media.html#video" },
-      hasAudio ? { label: "Lyd", href: "media.html#lyd" } : null,
-      { label: "Bilder", href: "media.html#bilder" } ].filter(Boolean) },
-    { label: "Presse", href: "presse.html", id: "presse" },
+      hasAudio ? { label: tr("Lyd"), href: "media.html#lyd" } : null,
+      { label: tr("Bilder"), href: "media.html#bilder" } ].filter(Boolean) },
+    { label: tr("Presse"), href: "presse.html", id: "presse" },
     { label: "Booking", href: "booking.html", id: "booking", children: [
-      { label: "Bryllup", href: "booking.html#bryllup" },
-      { label: "Begravelse & minnestund", href: "booking.html#begravelse" },
-      { label: "Jubileum & selskap", href: "booking.html#selskap" },
-      { label: "Konsert & oratorium", href: "booking.html#konsert" },
-      { label: "Julekonsert", href: "booking.html#jul" },
-      { label: "Send forespørsel", href: "booking.html#foresporsel" } ] },
-    S.showSangtimer ? { label: "Sangtimer", href: "sangtimer.html", id: "sangtimer" } : null,
-    { label: "Kontakt", href: "kontakt.html", id: "kontakt" }
+      { label: tr("Bryllup"), href: "booking.html#bryllup" },
+      { label: tr("Begravelse & minnestund"), href: "booking.html#begravelse" },
+      { label: tr("Jubileum & selskap"), href: "booking.html#selskap" },
+      { label: tr("Konsert & oratorium"), href: "booking.html#konsert" },
+      { label: tr("Julekonsert"), href: "booking.html#jul" },
+      { label: tr("Send forespørsel"), href: "booking.html#foresporsel" } ] },
+    S.showSangtimer && !EN ? { label: "Sangtimer", href: "sangtimer.html", id: "sangtimer" } : null,
+    { label: tr("Kontakt"), href: "kontakt.html", id: "kontakt" }
   ].filter(Boolean);
 
   function socialsHTML() {
     return `<div class="socials">${(S.socials || []).filter((s) => s.url).map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener" aria-label="${esc(s.name)}">${I[s.icon] || ""}</a>`).join("")}</div>`;
+  }
+
+  /* Språkvelger: lenker til samme side på det andre språket */
+  function langHTML() {
+    const one = (code, name, on) => `<a data-lang="${code}" lang="${code}" hreflang="${code}" aria-label="${name}"${on ? ' aria-current="true"' : ""}>${code === "nb" ? "NO" : "EN"}</a>`;
+    return `<div class="lang" role="group" aria-label="${tr("Språk")}">${one("nb", "Norsk", !EN)}${one("en", "English", EN)}</div>`;
+  }
+  function updateLang() {
+    const file = location.pathname.split("/").pop() || (location.protocol === "file:" ? "index.html" : "");
+    $$("[data-lang]").forEach((a) => { const other = (a.dataset.lang === "en") !== EN; a.href = (other ? (EN ? "../" : "en/") : "") + file || "./"; });
   }
 
   let header, bar, toTop, meter, curtain, peek;
@@ -108,10 +140,10 @@
     const link = (c) => `<li><a href="${c.href}">${esc(c.label)}</a></li>`;
     header = document.createElement("header");
     header.className = "site-header";
-    header.innerHTML = `<div class="bar"><a class="brand" href="index.html" aria-label="${esc(S.name)}, til forsiden">${MARK}<span>${esc(S.name)}</span></a>
-      <nav class="nav" aria-label="Hovedmeny"><ul>${NAV.map((n) => `<li data-nav="${n.id}"><a href="${n.href}"${n.children ? ' aria-haspopup="true"' : ""}>${esc(n.label)}${n.children ? I.chev : ""}${underline}</a>
+    header.innerHTML = `<div class="bar"><a class="brand" href="index.html" aria-label="${esc(S.name)}, ${tr("til forsiden")}">${MARK}<span>${esc(S.name)}</span></a>
+      <nav class="nav" aria-label="${tr("Hovedmeny")}"><ul>${NAV.map((n) => `<li data-nav="${n.id}"><a href="${n.href}"${n.children ? ' aria-haspopup="true"' : ""}>${esc(n.label)}${n.children ? I.chev : ""}${underline}</a>
         ${n.children ? `<ul class="dropdown">${n.children.map(link).join("")}</ul>` : ""}</li>`).join("")}</ul></nav>
-      <button class="burger" aria-label="Meny" aria-expanded="false"><span></span><span></span></button></div>`;
+      ${langHTML()}<button class="burger" aria-label="${tr("Meny")}" aria-expanded="false"><span></span><span></span></button></div>`;
     const mm = document.createElement("div");
     mm.className = "mobile-menu";
     mm.innerHTML = `<ul>${NAV.map((n, i) => `<li data-nav="${n.id}" style="--i:${i}"><a href="${n.href}">${esc(n.label)}</a>
@@ -130,8 +162,8 @@
     const f = document.createElement("footer");
     f.className = "site-footer";
     f.innerHTML = `<div class="wrap footer-top">
-        <nav class="footer-nav" aria-label="Bunnmeny">${NAV.map((n) => `<a href="${n.href}">${esc(n.label)}</a>`).join("")}</nav>
-        <div class="footer-meta">E-post: <a href="mailto:${esc(S.email)}">${esc(S.email)}</a><br>Tlf: <a href="tel:${esc(S.phoneRaw)}">${esc(S.phone)}</a><br>© ${new Date().getFullYear()} ${esc(S.name)} – ${esc(S.voice.toLowerCase())}</div>
+        <nav class="footer-nav" aria-label="${tr("Bunnmeny")}">${NAV.map((n) => `<a href="${n.href}">${esc(n.label)}</a>`).join("")}</nav>
+        <div class="footer-meta">${tr("E-post")}: <a href="mailto:${esc(S.email)}">${esc(S.email)}</a><br>${tr("Tlf")}: <a href="tel:${esc(S.phoneRaw)}">${esc(S.phone)}</a><br>© ${new Date().getFullYear()} ${esc(S.name)} – ${esc(S.voice.toLowerCase())}</div>
         ${socialsHTML()}</div>
       <div class="footer-sign" aria-hidden="true">${[...S.name].map((c, i) => `<span style="--i:${i}">${c === " " ? "&nbsp;" : esc(c)}</span>`).join("")}</div>`;
     document.body.append(f);
@@ -140,7 +172,7 @@
 
     toTop = document.createElement("button");
     toTop.className = "to-top";
-    toTop.setAttribute("aria-label", "Til toppen");
+    toTop.setAttribute("aria-label", tr("Til toppen"));
     toTop.innerHTML = `<svg class="meter" viewBox="0 0 54 68" aria-hidden="true"><ellipse cx="27" cy="34" rx="25.5" ry="32.5" pathLength="1"/></svg>${I.up}`;
     toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: still ? "auto" : "smooth" }));
     meter = $("ellipse", toTop);
@@ -186,9 +218,9 @@
     lb.className = "lightbox";
     lb.setAttribute("role", "dialog");
     lb.setAttribute("aria-modal", "true");
-    lb.setAttribute("aria-label", "Bildevisning");
+    lb.setAttribute("aria-label", tr("Bildevisning"));
     lb.innerHTML = `<span class="lightbox__count"></span><div class="lightbox__stage"><img class="lightbox__img" alt=""><div class="lightbox__cap"></div></div>
-      <button class="lightbox__prev" aria-label="Forrige">${I.left}</button><button class="lightbox__next" aria-label="Neste">${I.right}</button><button class="lightbox__close" aria-label="Lukk">${I.close}</button>`;
+      <button class="lightbox__prev" aria-label="${tr("Forrige")}">${I.left}</button><button class="lightbox__next" aria-label="${tr("Neste")}">${I.right}</button><button class="lightbox__close" aria-label="${tr("Lukk")}">${I.close}</button>`;
     document.body.append(lb);
     const img = $(".lightbox__img", lb), cap = $(".lightbox__cap", lb), cnt = $(".lightbox__count", lb);
     let list = [], idx = 0, from = null;
@@ -201,7 +233,7 @@
       setTimeout(() => { if (img.src === new URL(src, location.href).href) img.classList.add("is-loaded"); else img.src = src; }, 140);
       img.alt = el.dataset.caption || "";
       cap.innerHTML = `${esc(el.dataset.caption || "")}${el.dataset.credit ? `<small>${esc(el.dataset.credit)}</small>` : ""}`;
-      cnt.textContent = list.length > 1 ? `${idx + 1} av ${list.length}` : "";
+      cnt.textContent = list.length > 1 ? `${idx + 1} ${tr("av")} ${list.length}` : "";
       $$(".lightbox__prev, .lightbox__next", lb).forEach((b) => (b.style.display = list.length > 1 ? "" : "none"));
     };
     const open = (el, x, y) => {
@@ -271,7 +303,7 @@
       if (location.protocol === "file:") { window.open(`https://www.youtube.com/watch?v=${id}`, "_blank", "noopener"); return; }
       el.classList.add("is-playing");
       el.removeAttribute("role"); el.removeAttribute("tabindex");
-      $(".video__frame", el).innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${esc(id)}?autoplay=1&rel=0" title="YouTube-video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+      $(".video__frame", el).innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${esc(id)}?autoplay=1&rel=0" title="${tr("YouTube-video")}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
     };
     document.addEventListener("click", (e) => {
       const v = e.target.closest(".video[data-yt]:not(.is-playing)");
@@ -279,11 +311,11 @@
       const acc = e.target.closest(".acc-head");
       if (acc) acc.setAttribute("aria-expanded", acc.closest(".acc-item").classList.toggle("is-open"));
       const cp = e.target.closest("[data-copy]");
-      if (cp) navigator.clipboard ? navigator.clipboard.writeText(S[cp.dataset.copy] || "").then(() => toast("Kopiert"), () => toast(S.email)) : toast(S.email);
+      if (cp) navigator.clipboard ? navigator.clipboard.writeText(S[cp.dataset.copy] || "").then(() => toast(tr("Kopiert")), () => toast(S.email)) : toast(S.email);
       const bio = e.target.closest("[data-copy-bio]");
       if (bio) {
         const txt = $$("p", bio.parentElement).map((p) => p.textContent.trim()).join("\n\n");
-        (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => toast("Kort bio kopiert"), () => toast("Kunne ikke kopiere"));
+        (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => toast(tr("Kort bio kopiert")), () => toast(tr("Kunne ikke kopiere")));
       }
       const occ = e.target.closest("[data-occasion]"), sel = $("select[name=anledning]");
       if (occ && sel) { sel.value = occ.dataset.occasion; setTimeout(() => { const n = $("input[name=navn]"); n && n.focus({ preventScroll: true }); }, 900); }
@@ -298,23 +330,23 @@
       e.preventDefault();
       if (!form.reportValidity()) return;
       const status = $(".form__status", form), data = new FormData(form);
-      const subject = `${form.dataset.form}: ${data.get("anledning") || data.get("emne") || "Henvendelse"} – ${data.get("navn") || ""}`;
+      const subject = `${form.dataset.form}: ${data.get("anledning") || data.get("emne") || tr("Henvendelse")} – ${data.get("navn") || ""}`;
       if (S.formEndpoint) {
-        status.textContent = "Sender …";
+        status.textContent = tr("Sender …");
         try {
           data.append("_subject", subject);
           const r = await fetch(S.formEndpoint, { method: "POST", body: data, headers: { Accept: "application/json" } });
           if (!r.ok) throw new Error();
           form.reset();
-          status.textContent = "Takk! Meldingen er sendt – du hører fra meg snart.";
-          toast("Melding sendt");
-        } catch { status.textContent = "Noe gikk galt. Send gjerne e-post direkte til " + S.email; }
+          status.textContent = tr("Takk! Meldingen er sendt – du hører fra meg snart.");
+          toast(tr("Melding sendt"));
+        } catch { status.textContent = tr("Noe gikk galt. Send gjerne e-post direkte til ") + S.email; }
         return;
       }
       const labels = { navn: "Navn", epost: "E-post", telefon: "Telefon", anledning: "Anledning", dato: "Dato", sted: "Sted", emne: "Emne", melding: "Melding" };
-      const body = [...data.entries()].filter(([, v]) => v).map(([k, v]) => `${labels[k] || k}: ${v}`).join("\n");
+      const body = [...data.entries()].filter(([, v]) => v).map(([k, v]) => `${tr(labels[k] || k)}: ${v}`).join("\n");
       location.href = `mailto:${S.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      status.textContent = "E-postprogrammet ditt åpnes med meldingen ferdig utfylt.";
+      status.textContent = tr("E-postprogrammet ditt åpnes med meldingen ferdig utfylt.");
     });
   }
 
@@ -571,9 +603,9 @@
   function videoHTML(v, big) {
     const jpg = (n) => `https://i.ytimg.com/vi/${esc(v.id)}/${n}.jpg`;
     const hq = jpg(v.vertical ? "oardefault" : "hqdefault"), src = v.thumb || (big && !v.vertical ? jpg("maxresdefault") : hq);
-    return `<div class="video${big ? " video--big" : ""}${v.vertical ? " video--vertical" : ""} iris" data-yt="${esc(v.id)}" role="button" tabindex="0" aria-label="Spill av: ${esc(v.title)}">
+    return `<div class="video${big ? " video--big" : ""}${v.vertical ? " video--vertical" : ""} iris" data-yt="${esc(v.id)}" role="button" tabindex="0" aria-label="${tr("Spill av")}: ${esc(L(v, "title"))}">
       <div class="video__frame iris__in"><img loading="lazy" src="${esc(src)}" data-fallback="${esc(hq)}" alt=""><span class="video__play">${I.play}</span></div>
-      <div class="video__meta"><strong>${esc(v.title)}</strong><span>${esc(v.work || "")}</span></div></div>`;
+      <div class="video__meta"><strong>${esc(L(v, "title"))}</strong><span>${esc(L(v, "work"))}</span></div></div>`;
   }
   function initVideos(main) {
     const vids = S.videos || [];
@@ -583,7 +615,7 @@
       const list = all ? vids.filter((v) => !v.vertical && !except.includes(v.id)) : sel.split(",").map((t) => vids.find((v) => v.id === t.trim())).filter(Boolean);
       const yt = (S.socials || []).find((x) => x.icon === "youtube" && x.url);
       box.innerHTML = list.map((v, i) => videoHTML(v, box.dataset.big !== undefined || (all && i === 0))).join("") + (box.dataset.more !== undefined && yt
-        ? `<a class="video-more reveal"${(list.length - 1) % 2 ? "" : ' style="grid-column:1/-1"'} href="${esc(yt.url)}" target="_blank" rel="noopener">${I.youtube}<strong>Flere opptak på YouTube</strong><span>Gå til kanalen</span></a>` : "");
+        ? `<a class="video-more reveal"${(list.length - 1) % 2 ? "" : ' style="grid-column:1/-1"'} href="${esc(yt.url)}" target="_blank" rel="noopener">${I.youtube}<strong>${tr("Flere opptak på YouTube")}</strong><span>${tr("Gå til kanalen")}</span></a>` : "");
     });
     // YouTube svarer med et bittelite bilde når stor miniatyr mangler
     $$("img[data-fallback]", main).forEach((im) => {
@@ -598,15 +630,15 @@
     const box = $("#quotes", main), list = S.press || [];
     if (box) {
       box.innerHTML = list.map((q) => `<figure class="quote${q.quote.length > 150 ? " quote--long" : ""}"><blockquote>${esc("«" + q.quote + "»").split(" ").map((w, i) => `<span class="qw" style="--i:${i}">${w}</span>`).join(" ")}</blockquote>
-        <cite>${esc(q.source)}, ${esc(q.date)}<small>${esc(q.context || "")}</small></cite></figure>`).join("");
+        <cite>${esc(q.source)}, ${esc(day(q.date))}<small>${esc(L(q, "context"))}</small></cite></figure>`).join("");
       const nav = $("#quote-nav", main);
-      nav.innerHTML = `<button aria-label="Forrige sitat">${I.left}</button><button aria-label="Neste sitat">${I.right}</button><span></span>`;
+      nav.innerHTML = `<button aria-label="${tr("Forrige sitat")}">${I.left}</button><button aria-label="${tr("Neste sitat")}">${I.right}</button><span></span>`;
       const [prev, next] = $$("button", nav), out = $("span", nav);
       let cur = 0, timer;
       const show = (n) => {
         cur = (n + list.length) % list.length;
         $$(".quote", box).forEach((q, i) => { q.classList.toggle("is-active", i === cur); q.setAttribute("aria-hidden", i !== cur); });
-        out.textContent = `${cur + 1} av ${list.length}`;
+        out.textContent = `${cur + 1} ${tr("av")} ${list.length}`;
         strum(box.closest("section"), 9);
       };
       const auto = () => { clearInterval(timer); if (!still) timer = setInterval(() => { if (!document.hidden) show(cur + 1); }, 8000); };
@@ -616,8 +648,8 @@
       show(0); auto();
     }
     const rows = $("#press-list", main);
-    if (rows) rows.innerHTML = list.map((q) => `<li class="press-row reveal"><div><cite>${esc(q.source)}</cite><small>${esc(q.date)}<br>${esc(q.context || "")}</small>
-      ${q.dice ? `<span class="dice" role="img" aria-label="Terningkast ${q.dice}">${"<i></i>".repeat(q.dice)}</span>` : ""}</div><blockquote>«${esc(q.quote)}»</blockquote></li>`).join("");
+    if (rows) rows.innerHTML = list.map((q) => `<li class="press-row reveal"><div><cite>${esc(q.source)}</cite><small>${esc(day(q.date))}<br>${esc(L(q, "context"))}</small>
+      ${q.dice ? `<span class="dice" role="img" aria-label="${tr("Terningkast")} ${q.dice}">${"<i></i>".repeat(q.dice)}</span>` : ""}</div><blockquote>«${esc(q.quote)}»</blockquote></li>`).join("");
   }
 
   /* ---------------- Lyd og strømming ---------------- */
@@ -635,7 +667,7 @@
       const real = a.type === "audio";
       return `<div class="audio-card reveal ${real ? "" : "is-placeholder"}"><div class="audio-card__cover">${a.cover ? `<img src="${esc(a.cover)}" alt="">` : I.note}</div>
         <div style="flex:1;min-width:0"><h4>${esc(a.title)}</h4><p>${esc(a.subtitle || "")}</p>
-        <div class="player"><button class="player__btn" aria-label="Spill av"${real ? "" : " disabled"}>${I.play}</button><div class="player__bar"><i></i></div><span class="player__time">0:00</span></div>
+        <div class="player"><button class="player__btn" aria-label="${tr("Spill av")}"${real ? "" : " disabled"}>${I.play}</button><div class="player__bar"><i></i></div><span class="player__time">0:00</span></div>
         ${real ? `<audio preload="none" src="${esc(a.src)}"></audio>` : ""}</div></div>`;
     }).join("");
     const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
@@ -644,7 +676,7 @@
       if (!au) return;
       btn.addEventListener("click", () => { $$("audio", box).forEach((o) => o !== au && o.pause()); au.paused ? au.play() : au.pause(); });
       au.addEventListener("play", () => { btn.innerHTML = I.pause; btn.setAttribute("aria-label", "Pause"); });
-      au.addEventListener("pause", () => { btn.innerHTML = I.play; btn.setAttribute("aria-label", "Spill av"); });
+      au.addEventListener("pause", () => { btn.innerHTML = I.play; btn.setAttribute("aria-label", tr("Spill av")); });
       au.addEventListener("timeupdate", () => { $("i", line).style.width = (au.currentTime / au.duration) * 100 + "%"; time.textContent = fmt(au.currentTime); });
       line.addEventListener("click", (e) => { const r = line.getBoundingClientRect(); if (au.duration) au.currentTime = ((e.clientX - r.left) / r.width) * au.duration; });
     });
@@ -652,7 +684,7 @@
 
   /* ---------------- Galleri ---------------- */
   function initGallery(main) {
-    $$("[data-lightbox]", main).forEach((el) => { el.tabIndex = 0; el.setAttribute("role", "button"); el.setAttribute("aria-label", "Vis stort: " + (el.dataset.caption || "bilde")); });
+    $$("[data-lightbox]", main).forEach((el) => { el.tabIndex = 0; el.setAttribute("role", "button"); el.setAttribute("aria-label", tr("Vis stort") + ": " + (el.dataset.caption || tr("bilde"))); });
     $$("[data-filter-bar]", main).forEach((fb) => {
       const items = $$("[data-tags]", $(fb.dataset.filterBar, main));
       const chips = $$("[data-filter]", fb);
@@ -690,7 +722,7 @@
       const name = $("b", btn).textContent, work = $("span", btn).textContent, img = btn.dataset.img;
       const pic = document.createElement("div");
       pic.className = "stage__pic" + (first ? " is-first" : "") + (img ? "" : " stage__pic--letter");
-      if (img) pic.innerHTML = `<img src="${esc(img)}" alt="Øystein Skre som ${esc(name)}" style="--pos:${esc(btn.dataset.pos || "50% 50%")}">`;
+      if (img) pic.innerHTML = `<img src="${esc(img)}" alt="Øystein Skre ${tr("som")} ${esc(name)}" style="--pos:${esc(btn.dataset.pos || "50% 50%")}">`;
       else pic.textContent = name[0];
       photo.append(pic);
       void pic.offsetWidth;
@@ -739,7 +771,7 @@
     fillContent(main); initCV(main); initVideos(main); initQuotes(main); initAudio(main);
     initGallery(main); initText(main); initStrings(main); initStage(main);
     initParallax(main); initMarquee(main); initHScroll(main);
-    markCurrent(document.body.dataset.page);
+    markCurrent(document.body.dataset.page); updateLang();
     lastY = scrollY; header.classList.remove("is-hidden");
     scrollTick();
   }
@@ -820,7 +852,7 @@
   const ready = (main) => Promise.race([wait(700), Promise.all([document.fonts ? document.fonts.ready : 0, ...$$("img:not([loading=lazy])", main).slice(0, 1).map((i) => i.decode().catch(() => 0))])]);
 
   function loadCV() {
-    return window.CV ? 0 : new Promise((r) => { const s = document.createElement("script"); s.src = "js/cv.js"; s.onload = s.onerror = r; document.body.append(s); });
+    return window.CV ? 0 : new Promise((r) => { const s = document.createElement("script"); s.src = BASE + (EN ? "js/cv.en.js" : "js/cv.js"); s.onload = s.onerror = r; document.body.append(s); });
   }
 
   let busy = false, queued = null, here = norm(location.pathname);
@@ -831,12 +863,14 @@
     if (root.classList.contains("menu-open")) closeMenu();
     document.activeElement && document.activeElement.blur(); // lukker nedtrekksmenyen
     root.classList.add("nav-quiet");
-    const job = canSwap ? getPage(url) : Promise.reject();
+    const swapLang = isEn(url) !== EN; // meny, bunn og tekster er på det andre språket: last siden på nytt under teppet
+    const label = swapLang ? (EN ? "Norsk" : "English") : item ? item.label : S.name;
+    const job = canSwap && !swapLang ? getPage(url) : Promise.reject();
     job.catch(() => 0);
-    await cover(item ? item.label : S.name);
+    await cover(label);
     let doc;
     try { doc = await job; } catch { // reserve: vanlig sidelasting
-      store.set("os-curtain", "1");
+      store.set("os-curtain", label);
       location.href = url.href;
       return;
     }
@@ -882,7 +916,9 @@
       }
       go(url);
     });
-    if (!canSwap) { addEventListener("pageshow", (e) => { if (e.persisted) location.reload(); }); return; }
+    // Tilbake-knappen kan hente fram siden slik den var: dekket av teppet
+    addEventListener("pageshow", (e) => { if (e.persisted && (!canSwap || busy)) location.reload(); });
+    if (!canSwap) return;
     // Hent siden allerede når pekeren nærmer seg, og resten når nettleseren har ledig tid
     const pre = (e) => { const a = e.target.closest && e.target.closest("a"), u = a && internal(a); if (u && norm(u.pathname) !== here) getPage(u).catch(() => 0); };
     ["pointerover", "touchstart", "focusin"].forEach((ev) => document.addEventListener(ev, pre, { passive: true }));
@@ -941,7 +977,7 @@
   addEventListener("scroll", requestTick, { passive: true });
   addEventListener("resize", requestTick);
   (async () => {
-    const main = $("main"), first = !store.get("os-visited"), arrived = store.get("os-curtain") === "1", y = history.state && history.state.y;
+    const main = $("main"), first = !store.get("os-visited"), arrived = store.get("os-curtain"), y = history.state && history.state.y;
     store.set("os-visited", "1"); store.set("os-curtain", null);
     mount(main);
     initRouter();
@@ -949,6 +985,7 @@
     if (still) { root.classList.remove("is-arriving"); start(main); return; }
     if (first) { busy = true; await firstVisit(main); busy = false; if (queued) { const q = queued; queued = null; go(...q); } return; }
     if (arrived) {
+      $("b", curtain).textContent = arrived;
       curtain.classList.add("is-on"); panel().style.transform = "none"; root.classList.remove("is-arriving");
       await ready(main); await frames(2);
       panel().style.transform = "";

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<!-- English version of ../kontakt.html. Change both when the content changes. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Øystein Skre – opera singer, bass</title>
+  <meta name="description" content="Contact opera singer Øystein Skre (bass) for bookings, concerts and collaborations.">
+  <link rel="canonical" href="https://oysteinskre.no/en/kontakt.html">
+  <link rel="alternate" hreflang="nb" href="https://oysteinskre.no/kontakt.html">
+  <link rel="alternate" hreflang="en" href="https://oysteinskre.no/en/kontakt.html">
+  <link rel="alternate" hreflang="x-default" href="https://oysteinskre.no/kontakt.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="Contact | Øystein Skre – opera singer, bass">
+  <meta property="og:description" content="Contact opera singer Øystein Skre (bass) for bookings, concerts and collaborations.">
+  <meta property="og:image" content="https://oysteinskre.no/img/portrett-enhanced.jpg">
+  <meta property="og:url" content="https://oysteinskre.no/en/kontakt.html">
+  <meta name="theme-color" content="#212b24">
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/bodoni-moda-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/figtree-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/style.css">
+  <script>
+    /* Runs before the page is drawn, so nothing flickers */
+    (function (d) { d.classList.add("js"); try { var s = sessionStorage; if (s.getItem("os-curtain") || (!s.getItem("os-visited") && !/(\/|index(\.html)?)$/.test(location.pathname))) d.classList.add("is-arriving"); } catch (e) {} })(document.documentElement);
+  </script>
+</head>
+<body data-page="kontakt">
+
+<main>
+  <section class="page-hero" style="padding-bottom:var(--pad)">
+    <canvas class="strings" data-strings="5" data-on="h1" data-idle="4" data-alpha=".4"></canvas>
+    <div class="wrap contact">
+      <div class="oe"><div class="oe__photo"><img src="../img/portrett-enhanced.jpg" alt="Øystein Skre" style="object-position:50% 50%"></div></div>
+      <div>
+        <h1 class="split" data-by="char">Øystein Skre</h1>
+        <div data-stagger=".1">
+          <div class="contact-line"><b>Email</b><div><a data-email href="#"></a><button class="copy-btn" data-copy="email">Copy</button></div></div>
+          <div class="contact-line"><b>Phone</b><div><a data-phone href="#"></a></div></div>
+          <div class="contact-line"><b>Voice type</b><div><em style="font-style:normal"><span class="trio"><span>Bass</span><i class="o" aria-hidden="true"></i><span>Opera Singer</span><i class="o" aria-hidden="true"></i><span>Soloist</span></span></em></div></div>
+          <div style="margin-top:14px"><div data-socials></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section before-arch">
+    <div class="wrap duo">
+      <div data-stagger=".1">
+        <span class="kicker">Write to me</span>
+        <h2 class="display" style="margin-bottom:.45em">Contact</h2>
+        <p>Questions about concerts, bookings, collaborations or press? Send me a message, and I will reply as soon as I can.</p>
+        <p class="muted">For weddings, funerals, parties and concerts you can also use the <a class="inline-link" href="booking.html#foresporsel">booking form</a>, which asks for the date, place and occasion.</p>
+        <div class="btn-row">
+          <a class="btn" data-email href="#">Send email</a>
+          <a class="btn btn--line" data-phone href="#">Call</a>
+        </div>
+      </div>
+      <div class="reveal">
+        <form class="form" data-form="Enquiry from the website" novalidate>
+          <div class="field"><input id="k-navn" name="navn" placeholder=" " required autocomplete="name"><label for="k-navn">Name *</label></div>
+          <div class="field"><input id="k-epost" name="epost" type="email" placeholder=" " required autocomplete="email"><label for="k-epost">Email *</label></div>
+          <div class="field full"><input id="k-emne" name="emne" placeholder=" "><label for="k-emne">Subject</label></div>
+          <div class="field full"><textarea id="k-msg" name="melding" placeholder=" " required></textarea><label for="k-msg">Message *</label></div>
+          <div class="full"><button class="btn" type="submit">Send message</button></div>
+          <p class="form__status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="../js/data.js"></script>
+<script src="../js/main.js"></script>
+</body>
+</html>
