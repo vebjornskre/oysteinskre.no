@@ -59,6 +59,7 @@ window.SITE = {
   /* ---------- Videoer (YouTube-ID = koden etter v= i lenken) ----------
      Den første videoen blir den store flisen på LYD/BILDE.
      Sidene henter enkeltvideoer med ID, f.eks. data-videos="LDWkGazqoDo".
+     «Mögst du» vises øverst på LYD/BILDE og er derfor utelatt fra rutenettet (data-except i media.html).
      Shorts (vertical: true) vises ikke i det vanlige rutenettet, men i egen stående ramme. */
   videos: [
     { id: "dDWihgWRoxk", title: "«La calunnia» – Basilio", work: "Rossini – Il barbiere di Siviglia", tag: "Opera" },
@@ -70,6 +71,7 @@ window.SITE = {
     { id: "OndMtQWQiT4", title: "«For behold, darkness shall cover the earth»", work: "Händel – Messias", tag: "Oratorium" },
     /* Vertikale videoer (filmet stående): vertical: true – vises i stående format */
     { id: "fYyTfehOsKg", title: "«I Got Plenty o’ Nuttin’»", work: "Gershwin – Porgy and Bess", tag: "Shorts", vertical: true },
+    { id: "KSIOu7QR3bY", title: "«Dalle stanze ove Lucia» – Raimondo", work: "Donizetti – Lucia di Lammermoor", tag: "Opera", vertical: true, thumb: "https://i.ytimg.com/vi/KSIOu7QR3bY/sddefault.jpg" },
     { id: "Tq2saZImG6s", title: "Ein deutsches Requiem", work: "Brahms", tag: "Oratorium", vertical: true, thumb: "https://i.ytimg.com/vi/Tq2saZImG6s/sddefault.jpg" }
   ],
 

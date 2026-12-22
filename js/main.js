@@ -579,7 +579,8 @@
     const vids = S.videos || [];
     $$("[data-videos]", main).forEach((box) => {
       const sel = box.dataset.videos, all = sel === "all";
-      const list = all ? vids.filter((v) => !v.vertical) : sel.split(",").map((t) => vids.find((v) => v.id === t.trim())).filter(Boolean);
+      const except = (box.dataset.except || "").split(",").map((t) => t.trim());
+      const list = all ? vids.filter((v) => !v.vertical && !except.includes(v.id)) : sel.split(",").map((t) => vids.find((v) => v.id === t.trim())).filter(Boolean);
       const yt = (S.socials || []).find((x) => x.icon === "youtube" && x.url);
       box.innerHTML = list.map((v, i) => videoHTML(v, box.dataset.big !== undefined || (all && i === 0))).join("") + (box.dataset.more !== undefined && yt
         ? `<a class="video-more reveal"${(list.length - 1) % 2 ? "" : ' style="grid-column:1/-1"'} href="${esc(yt.url)}" target="_blank" rel="noopener">${I.youtube}<strong>Flere opptak på YouTube</strong><span>Gå til kanalen</span></a>` : "");

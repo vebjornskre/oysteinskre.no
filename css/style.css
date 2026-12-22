@@ -302,9 +302,10 @@ html.is-arriving::before { content: ""; position: fixed; inset: 0; z-index: 890;
 .intro__top { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 30px 60px; align-items: start; }
 .intro__side h2 { white-space: nowrap; font-size: clamp(1.1rem, 1.95vw, 1.95rem); line-height: 1.12; margin-bottom: 26px; }
 .intro__side h2 .dot { font-family: var(--sans); color: var(--sage); }
-.statement { font-family: var(--serif); font-size: clamp(1.7rem, 3.35vw, 3.2rem); line-height: 1.24; letter-spacing: -.008em; margin: 0; }
+.statement { font-family: var(--serif); font-size: clamp(1.5rem, 2.75vw, 2.6rem); line-height: 1.28; letter-spacing: -.008em; margin: 0; }
 .statement + .statement { margin-top: .7em; }
 .feature { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: clamp(30px, 5vw, 80px); align-items: center; margin-top: clamp(60px, 8vw, 120px); }
+.feature--vertical { grid-template-columns: minmax(0, 340px) auto; justify-content: center; }
 .cta-stack { display: grid; justify-items: start; gap: 16px; }
 .cta-stack .btn { min-width: 200px; min-height: 92px; }
 .cta-stack > :nth-child(2) { margin-left: 46px; }
@@ -383,7 +384,7 @@ html.is-arriving::before { content: ""; position: fixed; inset: 0; z-index: 890;
 .video--vertical .video__frame { aspect-ratio: 9 / 16; border-radius: 26px; }
 .video-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(30px, 3.6vw, 54px) clamp(18px, 2.6vw, 38px); }
 .video-grid .video:first-child { grid-column: 1 / -1; }
-.video-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 290px); gap: clamp(30px, 5vw, 80px); align-items: start; }
+.video-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 236px); gap: clamp(30px, 5vw, 80px); align-items: start; }
 .video-aside .video + .video { margin-top: clamp(28px, 3vw, 44px); }
 .video-more { position: relative; display: grid; place-items: center; align-content: center; gap: 6px; min-height: 230px; border-radius: 50%; background: var(--sage); color: var(--ink); text-align: center; padding: 26px; transition: background .4s, color .4s; }
 .video-more:hover { background: var(--forest); color: var(--white); }
@@ -420,8 +421,14 @@ html.is-arriving::before { content: ""; position: fixed; inset: 0; z-index: 890;
 .hscroll .cap { color: var(--ink); }
 .hscroll__end { flex: none; padding-right: 4vw; }
 .hscroll__end .btn { min-width: 230px; min-height: 300px; font: 400 1.9rem/1.1 var(--serif); }
-.hscroll:not(.is-pinned) .hscroll__pin { min-height: 0; padding: var(--pad) 0; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
-.hscroll:not(.is-pinned) .hscroll__track > * { scroll-snap-align: center; }
+/* Mobil og nettbrett: bildene står under hverandre, så ingenting må blas fram sidelengs */
+.hscroll:not(.is-pinned) .hscroll__pin { min-height: 0; padding: var(--pad) 0; }
+.hscroll:not(.is-pinned) .hscroll__track { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(30px, 5vw, 60px); width: 100%; }
+.hscroll:not(.is-pinned) .hscroll__title { width: auto; }
+.hscroll:not(.is-pinned) figure { margin-top: 0 !important; }
+.hscroll:not(.is-pinned) figure .iris__in { width: 100%; height: auto; aspect-ratio: var(--r); }
+.hscroll:not(.is-pinned) .hscroll__end { padding: 0; grid-column: 1 / -1; justify-self: center; }
+.hscroll:not(.is-pinned) .hscroll__end .btn { min-width: 230px; min-height: 120px; font-size: 1.5rem; }
 
 /* =====================================================================
    UNDERSIDER: TOPPFELT
@@ -676,7 +683,7 @@ a.stream:hover { background: var(--sage); transform: rotate(-2.5deg); }
 @media (max-width: 960px) {
   :root { --header-h: 74px; }
   .nav { display: none; } .burger { display: block; }
-  .head, .intro__top, .feature, .duo, .duo--even, .duo--wide, .press-slider, .stage-list, .video-layout, .contact, .press-row { grid-template-columns: minmax(0, 1fr); }
+  .head, .intro__top, .feature:not(.feature--vertical), .duo, .duo--even, .duo--wide, .press-slider, .stage-list, .video-layout, .contact, .press-row { grid-template-columns: minmax(0, 1fr); }
   .duo__pic, .stage { position: relative; top: auto; }
   .filter-bar { justify-self: start; }
   .cta-stack { display: flex; flex-wrap: wrap; } .cta-stack > * { margin-left: 0 !important; }
@@ -687,7 +694,6 @@ a.stream:hover { background: var(--sage); transform: rotate(-2.5deg); }
   .anchor { scroll-margin-top: 34px; }
   .oval { width: min(66vw, 320px); }
   .video-aside { max-width: 300px; margin: 0 auto; }
-  .hscroll__title { width: 70vw; }
   .duo__pic { max-width: 520px; }
 }
 @media (max-width: 760px) {
@@ -711,7 +717,7 @@ a.stream:hover { background: var(--sage); transform: rotate(-2.5deg); }
   .collage > * { grid-column: 1 / -1 !important; grid-row: auto !important; margin-top: 0 !important; }
   .collage > :nth-child(2) { width: min(70vw, 300px); justify-self: center; }
   .collage > :nth-child(3) { grid-template-columns: minmax(0, 1fr); }
-  .video-grid, .audio-grid, .form { grid-template-columns: minmax(0, 1fr); }
+  .video-grid, .audio-grid, .form, .feature--vertical { grid-template-columns: minmax(0, 1fr); }
   .staff { grid-template-columns: 1fr 1fr; height: 560px; }
   .staff .note:nth-of-type(1), .staff .note:nth-of-type(2) { --y: 42% !important; } .staff .note:nth-of-type(3), .staff .note:nth-of-type(4) { --y: 52% !important; }
   .stat-labels { display: none; }
@@ -720,8 +726,7 @@ a.stream:hover { background: var(--sage); transform: rotate(-2.5deg); }
   .note--down .note__head::after { left: auto; right: 3.2%; top: auto; bottom: 58%; transform-origin: 50% 100%; }
   .roles button { grid-template-columns: minmax(0, 1fr); }
   .timeline > li { grid-template-columns: minmax(0, 1fr); } .timeline .item { grid-column: 1; } .timeline .year { grid-row: auto; }
-  .hscroll figure .iris__in { --h: 56vw !important; }
-  .hscroll__end .btn { min-width: 170px; min-height: 220px; font-size: 1.5rem; }
+  .hscroll:not(.is-pinned) .hscroll__track { grid-template-columns: minmax(0, 1fr); }
   .audio-card { padding: 20px; gap: 18px; } .audio-card__cover { width: 66px; height: 86px; }
   .lightbox__prev, .lightbox__next { top: auto; bottom: 22px; }
   .lightbox__prev { left: calc(50% - 60px); } .lightbox__next { right: calc(50% - 60px); }
