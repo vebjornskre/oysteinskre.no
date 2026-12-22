@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Presse | Øystein Skre – Anmeldelser og omtale</title>
+  <meta name="description" content="Anmeldelser og presseomtale av operasanger Øystein Skre (bass).">
+  <meta name="theme-color" content="#212b24">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/bodoni-moda-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/figtree-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    /* Kjører før siden tegnes, så ingenting blinker */
+    (function (d) { d.classList.add("js"); try { var s = sessionStorage; if (s.getItem("os-curtain") || (!s.getItem("os-visited") && !/(\/|index(\.html)?)$/.test(location.pathname))) d.classList.add("is-arriving"); } catch (e) {} })(document.documentElement);
+  </script>
+</head>
+<body data-page="presse">
+
+<main>
+  <section class="page-hero">
+    <canvas class="strings" data-strings="5" data-on="h1" data-idle="4" data-alpha=".5"></canvas>
+    <div class="wrap">
+      <div>
+        <span class="kicker reveal">Anmeldelser &amp; omtale</span>
+        <h1 class="split" data-by="char">Presse</h1>
+        <p class="lead reveal">Hva anmelderne har skrevet – fra Kristiansund og Kristiansand til Bergen, Malmö og Wiesbaden.</p>
+      </div>
+      <div class="oe"><div class="oe__photo"><img src="img/zuniga-carmen.jpg" alt="Zuniga i Carmen" style="object-position:97% 50%"></div></div>
+    </div>
+  </section>
+
+  <!-- ============ SITATER (innhold i js/data.js) ============ -->
+  <section class="section">
+    <div class="wrap"><ul class="press-list" id="press-list"></ul></div>
+  </section>
+
+  <!-- ============ UTKLIPP ============ -->
+  <section class="section section--mist">
+    <div class="wrap">
+      <div class="head"><div><span class="kicker reveal">Utklipp</span><h2 class="display split">Presseklipp</h2></div><p class="reveal">Klikk på et utklipp for å lese det i full størrelse.</p></div>
+      <div class="gallery gallery--paper" data-stagger=".06">
+        <figure class="gallery__item" data-lightbox="presse" data-src="img/presse/dt-spelemann.jpg" data-caption="«Utrolig flott Spelemann» – terningkast 6" data-credit="Drammens Tidende · 11.04.2014">
+          <div class="ph"><img src="img/presse/dt-spelemann.jpg" alt="Drammens Tidende: Utrolig flott Spelemann" loading="lazy"></div><figcaption>Utrolig flott Spelemann<small>Drammens Tidende · 2014</small></figcaption></figure>
+        <figure class="gallery__item" data-lightbox="presse" data-src="img/presse/morsomt-og-gripende.jpg" data-caption="«Morsomt og gripende» – Spelemann på taket" data-credit="Drammens Tidende · 2014">
+          <div class="ph"><img src="img/presse/morsomt-og-gripende.jpg" alt="Morsomt og gripende" loading="lazy"></div><figcaption>Morsomt og gripende<small>Spelemann på taket</small></figcaption></figure>
+        <figure class="gallery__item" data-lightbox="presse" data-src="img/presse/bt-boheme.jpg" data-caption="La Bohème, Korskirken" data-credit="Bergens Tidende · 16.11.2017">
+          <div class="ph"><img src="img/presse/bt-boheme.jpg" alt="Bergens Tidende: La Bohème" loading="lazy"></div><figcaption>La Bohème<small>Bergens Tidende · 2017</small></figcaption></figure>
+        <figure class="gallery__item" data-lightbox="presse" data-src="img/presse/dt-brahms-1.jpg" data-caption="Brahms: Ein deutsches Requiem, Vestfossen kirke" data-credit="Drammens Tidende · 07.11.2017">
+          <div class="ph"><img src="img/presse/dt-brahms-1.jpg" alt="Drammens Tidende: Brahms Requiem" loading="lazy"></div><figcaption>Brahms Requiem<small>Drammens Tidende · 2017</small></figcaption></figure>
+        <figure class="gallery__item" data-lightbox="presse" data-src="img/presse/dt-brahms-2.jpg" data-caption="Brahms: Ein deutsches Requiem (forts.)" data-credit="Drammens Tidende · 07.11.2017">
+          <div class="ph"><img src="img/presse/dt-brahms-2.jpg" alt="Drammens Tidende: Brahms Requiem, side 2" loading="lazy"></div><figcaption>Brahms Requiem<small>Drammens Tidende · 2017</small></figcaption></figure>
+        <figure class="gallery__item" data-lightbox="presse" data-src="img/presse/wiesbadener-1.jpg" data-caption="«Der Freischütz»: Opern-Open-Air in Espenschied" data-credit="Wiesbadener Tagblatt · 28.06.2019">
+          <div class="ph"><img src="img/presse/wiesbadener-1.jpg" alt="Wiesbadener Tagblatt: Der Freischütz" loading="lazy"></div><figcaption>Der Freischütz<small>Wiesbadener Tagblatt · 2019</small></figcaption></figure>
+        <figure class="gallery__item" data-lightbox="presse" data-src="img/presse/wiesbadener-2.jpg" data-caption="«Der Freischütz» (forts.)" data-credit="Wiesbadener Tagblatt · 28.06.2019">
+          <div class="ph"><img src="img/presse/wiesbadener-2.jpg" alt="Wiesbadener Tagblatt, side 2" loading="lazy"></div><figcaption>Der Freischütz<small>Wiesbadener Tagblatt · 2019</small></figcaption></figure>
+        <figure class="gallery__item" data-lightbox="presse" data-src="img/presse/opera-lucia-1.jpg" data-caption="Lucia di Lammermoor, Den Skånska Operan" data-credit="Tidskriften OPERA · 07.08.2024">
+          <div class="ph"><img src="img/presse/opera-lucia-1.jpg" alt="Tidskriften OPERA: Lucia di Lammermoor" loading="lazy"></div><figcaption>Lucia di Lammermoor<small>Tidskriften OPERA · 2024</small></figcaption></figure>
+        <figure class="gallery__item" data-lightbox="presse" data-src="img/presse/opera-lucia-2.jpg" data-caption="Lucia di Lammermoor (forts.)" data-credit="Tidskriften OPERA · 07.08.2024">
+          <div class="ph"><img src="img/presse/opera-lucia-2.jpg" alt="Tidskriften OPERA, side 2" loading="lazy"></div><figcaption>Lucia di Lammermoor<small>Tidskriften OPERA · 2024</small></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ AVSLUTNING ============ -->
+  <section class="finale on-dark">
+    <canvas class="strings" data-strings="5" data-on="h2" data-idle="5" data-alpha=".5"></canvas>
+    <div class="wrap">
+      <span class="kicker reveal">Presse &amp; arrangører</span>
+      <h2 class="display split">Trenger du <em>bio og bilder?</em></h2>
+      <p class="reveal">Last ned CV og pressebilder, eller ta kontakt for intervju og programtekster.</p>
+      <div class="btn-row reveal">
+        <a class="btn btn--sage" href="files/Oystein-Skre-CV.pdf" download>Last ned CV</a>
+        <a class="btn btn--light" href="media.html#bilder">Pressebilder</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

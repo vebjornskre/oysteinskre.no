@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CV – Øystein Skre, bass</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <!-- Utskriftsvennlig CV. Endre innholdet i js/cv.js.
+       Lag ny PDF: åpne siden i nettleseren → Skriv ut → «Lagre som PDF»,
+       og lagre den som files/Oystein-Skre-CV.pdf -->
+  <style>
+    @font-face { font-family: "Bodoni Moda"; font-weight: 400 600; src: url("fonts/bodoni-moda-normal-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+    @font-face { font-family: "Bodoni Moda"; font-weight: 400 600; src: url("fonts/bodoni-moda-normal-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA; }
+    @font-face { font-family: "Figtree"; font-weight: 300 700; src: url("fonts/figtree-normal-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+    @font-face { font-family: "Figtree"; font-weight: 300 700; src: url("fonts/figtree-normal-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA; }
+    @font-face { font-family: "Figtree"; font-style: italic; font-weight: 300 700; src: url("fonts/figtree-italic-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+    @font-face { font-family: "Figtree"; font-style: italic; font-weight: 300 700; src: url("fonts/figtree-italic-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA; }
+    @page { size: A4; margin: 16mm 16mm 18mm; }
+    * { box-sizing: border-box; font-variation-settings: "opsz" 11 !important; }
+    body { font-family: Figtree, Arial, sans-serif; font-size: 10.5pt; line-height: 1.5; color: #1d201c; margin: 0; background: #eee; }
+    .sheet { max-width: 210mm; margin: 30px auto; background: #fff; padding: 18mm; box-shadow: 0 10px 40px rgba(0,0,0,.15); }
+    header { display: grid; grid-template-columns: 1fr 34mm; gap: 10mm; align-items: center; border-bottom: 1.5pt solid #93a284; padding-bottom: 8mm; margin-bottom: 6mm; }
+    header img { width: 34mm; height: 44mm; border-radius: 50%; object-fit: cover; object-position: 50% 50%; }
+    h1 { font-family: "Bodoni Moda", Didot, serif; font-weight: 400; letter-spacing: -.01em; color: #212b24; font-size: 34pt; margin: 0; line-height: 1.1; }
+    .voice { font-size: 11pt; color: #5d6d50; margin: 4px 0 10px; }
+    .o { display: inline-block; width: 1.6mm; height: 2.2mm; border: solid #5d6d50; border-width: .15mm .5mm; border-radius: 50%; margin: 0 2.2mm; transform: rotate(14deg); }
+    .contact { font-size: 9.5pt; color: #4a4f46; }
+    .contact a { color: inherit; text-decoration: none; }
+    h2 { font-family: "Bodoni Moda", Didot, serif; font-weight: 400; color: #212b24; font-size: 17pt; margin: 7mm 0 3mm; border-bottom: .5pt solid #dde5d4; padding-bottom: 1.5mm; break-after: avoid; }
+    .row { display: grid; grid-template-columns: 22mm 1fr; gap: 4mm; margin-bottom: 2.2mm; break-inside: avoid; }
+    .row .y { font-family: "Bodoni Moda", Didot, serif; color: #5d6d50; font-size: 11pt; }
+    .row .it + .it { margin-top: 1mm; }
+    .tags { font-size: 9.5pt; color: #4a4f46; }
+    p.intro { margin: 0 0 2mm; }
+    .bar { position: fixed; top: 16px; right: 16px; }
+    .bar button { font: inherit; background: #93a284; color: #fff; border: 0; padding: 10px 18px; border-radius: 3px; cursor: pointer; letter-spacing: .1em; text-transform: uppercase; font-size: 9pt; }
+    @media print { body { background: #fff; } .sheet { margin: 0; padding: 0; box-shadow: none; max-width: none; } .bar { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="bar"><button onclick="window.print()">Skriv ut / lagre som PDF</button></div>
+  <div class="sheet">
+    <header>
+      <div>
+        <h1>Øystein Skre</h1>
+        <div class="voice"><span class="trio"><span>Bass</span><i class="o" aria-hidden="true"></i><span>Operasanger</span><i class="o" aria-hidden="true"></i><span>Solist</span></span></div>
+        <div class="contact" id="contact"></div>
+      </div>
+      <img src="img/portrett.jpg" alt="Øystein Skre">
+    </header>
+
+    <p class="intro">Utdannet i utøvende sang ved Norges musikkhøgskole og med mastergrad i Operatic Art fra Statens operahøgskole (KHIO). Rundt 30 operaroller, et bredt oratorierepertoar og romansekonserter med vekt på Grieg, Brahms og Vaughan Williams.</p>
+
+    <h2>Utdannelse</h2><div id="edu"></div>
+    <h2>Opera</h2><div id="opera"></div>
+    <h2>Oratorium &amp; konsert</h2><div id="oratorio"></div>
+    <h2>Dirigenter (utvalg)</h2><div class="tags" id="cond"></div>
+    <h2>Repertoar (utvalg)</h2><div class="tags" id="rep"></div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/cv.js"></script>
+  <script>
+    (function () {
+      var C = window.CV, S = window.SITE;
+      function rows(list) {
+        return list.map(function (r) {
+          var items = r.items || [r.text];
+          return '<div class="row"><div class="y">' + (r.year || r.years) + '</div><div>' +
+            items.map(function (t) { return '<div class="it">' + t + '</div>'; }).join('') + '</div></div>';
+        }).join('');
+      }
+      document.getElementById('edu').innerHTML = rows(C.education);
+      document.getElementById('opera').innerHTML = rows(C.opera);
+      document.getElementById('oratorio').innerHTML = rows(C.oratorio);
+      document.getElementById('cond').textContent = C.conductors.join(' · ');
+      document.getElementById('rep').textContent = C.oratorioRepertoire.concat(C.songRepertoire).join(' · ');
+      document.getElementById('contact').innerHTML = 'E-post: <a href="mailto:' + S.email + '">' + S.email + '</a> · Telefon: ' + S.phone;
+    })();
+  </script>
+</body>
+</html>

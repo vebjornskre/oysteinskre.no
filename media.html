@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lyd/Bilde | Øystein Skre – Video og bilder</title>
+  <meta name="description" content="Se video og bilder fra scenen med operasanger Øystein Skre (bass).">
+  <meta name="theme-color" content="#212b24">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/bodoni-moda-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/figtree-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    /* Kjører før siden tegnes, så ingenting blinker */
+    (function (d) { d.classList.add("js"); try { var s = sessionStorage; if (s.getItem("os-curtain") || (!s.getItem("os-visited") && !/(\/|index(\.html)?)$/.test(location.pathname))) d.classList.add("is-arriving"); } catch (e) {} })(document.documentElement);
+  </script>
+</head>
+<body data-page="media">
+
+<main>
+  <section class="page-hero">
+    <canvas class="strings" data-strings="5" data-on="h1" data-idle="4" data-alpha=".5"></canvas>
+    <div class="wrap">
+      <div>
+        <span class="kicker reveal">Video og bilder</span>
+        <h1 class="split" data-by="char">Lyd/Bilde</h1>
+        <p class="lead reveal">Opptak fra opera, oratorium og musikal – og øyeblikk fra scenen.</p>
+        <div class="sub-links reveal"><a class="tlink" href="#video">Video <i>→</i></a><a class="tlink" href="#lyd">Lyd <i>→</i></a><a class="tlink" href="#bilder">Bilder <i>→</i></a></div>
+      </div>
+      <div class="oe"><div class="oe__photo"><img src="img/tevje-spelemann.jpg" alt="Tevje i Spelemann på taket" style="object-position:50% 50%"></div></div>
+    </div>
+  </section>
+
+  <!-- ============ STRØMMING ============ -->
+  <section class="section section--short" style="padding-bottom:0">
+    <div class="wrap"><div class="streaming reveal" id="streaming"></div></div>
+  </section>
+
+  <!-- ============ NYESTE VIDEO ============ -->
+  <section class="section">
+    <div class="wrap duo duo--wide">
+      <div data-videos="LDWkGazqoDo" data-big></div>
+      <div>
+        <h2 class="display display--sm split">Nyeste video</h2>
+        <p class="lead reveal" style="margin-top:1rem">Daland – <i>Der fliegende Holländer</i></p>
+        <div class="btn-row reveal"><a class="btn" href="#video">Flere videoer</a><a class="btn btn--line" href="#bilder">Scenebilder</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VIDEO ============ -->
+  <section class="section section--deep on-dark arch before-arch" id="video">
+    <div class="wrap">
+      <div class="head"><div><span class="kicker reveal">YouTube</span><h2 class="display split">Video</h2></div><p class="reveal">Klikk på en video for å spille den av. Flere opptak finnes på YouTube-kanalen.</p></div>
+      <div class="video-layout">
+        <div class="video-grid" data-videos="all" data-more></div>
+        <aside class="video-aside">
+          <span class="kicker">Filmet stående</span>
+          <div data-videos="fYyTfehOsKg,Tq2saZImG6s"></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LYD ============ -->
+  <section class="section arch before-arch" id="lyd" style="background:var(--ivory)">
+    <div class="wrap">
+      <div class="head"><div><span class="kicker reveal">Lytt</span><h2 class="display split">Lyd</h2></div><p class="reveal">Romanser, opera og oratorium.</p></div>
+      <div class="audio-grid" id="audio"></div>
+    </div>
+  </section>
+
+  <!-- ============ BILDER ============ -->
+  <section class="section section--mist arch" id="bilder">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="kicker reveal">Galleri</span><h2 class="display split">Bilder</h2></div>
+        <div class="filter-bar reveal" data-filter-bar="#gallery">
+          <button class="chip is-active" data-filter="alle">Alle</button>
+          <button class="chip" data-filter="opera">Opera</button>
+          <button class="chip" data-filter="musikal">Musikal</button>
+          <button class="chip" data-filter="portrett">Portrett</button>
+        </div>
+      </div>
+      <div class="gallery" id="gallery" data-stagger=".06">
+        <figure class="gallery__item" data-tags="portrett" data-lightbox="galleri" data-src="img/portrett.jpg" data-caption="Øystein Skre" data-credit="Portrett">
+          <div class="ph"><img src="img/portrett.jpg" alt="Portrett av Øystein Skre" loading="lazy"></div><figcaption>Øystein Skre<small>Portrett</small></figcaption></figure>
+        <figure class="gallery__item" data-tags="opera" data-lightbox="galleri" data-src="img/raimondo-lucia.jpg" data-caption="Raimondo – Lucia di Lammermoor" data-credit="Den Skånska Operan">
+          <div class="ph"><img src="img/raimondo-lucia.jpg" alt="Øystein Skre som Raimondo i Lucia di Lammermoor" loading="lazy"></div><figcaption>Raimondo<small>Lucia di Lammermoor</small></figcaption></figure>
+        <figure class="gallery__item" data-tags="opera" data-lightbox="galleri" data-src="img/sarastro-tryllefloyten.jpg" data-caption="Sarastro – Tryllefløyten, Kilden" data-credit="Foto: Kjartan Bjelland">
+          <div class="ph"><img src="img/sarastro-tryllefloyten.jpg" alt="Sarastro i Tryllefløyten" loading="lazy"></div><figcaption>Sarastro<small>Tryllefløyten · Kilden</small></figcaption></figure>
+        <figure class="gallery__item" data-tags="musikal" data-lightbox="galleri" data-src="img/tevje-spelemann.jpg" data-caption="Tevje – Spelemann på taket" data-credit="Drammens Teater">
+          <div class="ph"><img src="img/tevje-spelemann.jpg" alt="Tevje i Spelemann på taket" loading="lazy"></div><figcaption>Tevje<small>Spelemann på taket</small></figcaption></figure>
+        <figure class="gallery__item" data-tags="opera" data-lightbox="galleri" data-src="img/zuniga-carmen.jpg" data-caption="Zuniga – Carmen" data-credit="Bizet">
+          <div class="ph"><img src="img/zuniga-carmen.jpg" alt="Zuniga i Carmen" loading="lazy"></div><figcaption>Zuniga<small>Carmen</small></figcaption></figure>
+        <figure class="gallery__item" data-tags="musikal" data-lightbox="galleri" data-src="img/tevje-sabbatsbonn.jpg" data-caption="Tevje i sabbatsbønn – Spelemann på taket" data-credit="Drammens Teater. Foto: Anita Søderlind Andersen">
+          <div class="ph"><img src="img/tevje-sabbatsbonn.jpg" alt="Tevje i sabbatsbønn" loading="lazy"></div><figcaption>Tevje i sabbatsbønn<small>Spelemann på taket</small></figcaption></figure>
+        <figure class="gallery__item" data-tags="musikal" data-lightbox="galleri" data-src="img/tevje-melkevogn.jpg" data-caption="Tevje – Spelemann på taket" data-credit="Drammens Teater. Foto: Anita Søderlind Andersen">
+          <div class="ph"><img src="img/tevje-melkevogn.jpg" alt="Tevje med melkevognen" loading="lazy"></div><figcaption>Tevje<small>Spelemann på taket</small></figcaption></figure>
+        <figure class="gallery__item" data-tags="opera" data-lightbox="galleri" data-src="img/zuniga-carmen-2.jpg" data-caption="Zuniga – Carmen" data-credit="Bizet">
+          <div class="ph"><img src="img/zuniga-carmen-2.jpg" alt="Zuniga i Carmen" loading="lazy"></div><figcaption>Zuniga<small>Carmen</small></figcaption></figure>
+      </div>
+
+      <div class="duo duo--even" style="margin-top:clamp(50px,7vw,100px)">
+        <div class="reveal">
+          <span class="kicker">For presse og arrangører</span>
+          <h3 class="display display--sm">Pressebilder</h3>
+        </div>
+        <div class="reveal">
+          <p>Høyoppløselig portrett til bruk i programmer, plakater og omtale. Husk å oppgi fotograf.</p>
+          <div class="btn-row">
+            <a class="btn" href="img/portrett_new.jpeg" download="Oystein-Skre-portrett.jpeg">Last ned portrett</a>
+            <a class="btn btn--line" href="files/Oystein-Skre-CV.pdf" download>Last ned CV</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div style="height:clamp(30px,6vw,100px);background:var(--mist)"></div>
+</main>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

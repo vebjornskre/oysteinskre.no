@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kontakt | Øystein Skre – Bass</title>
+  <meta name="description" content="Kontakt operasanger Øystein Skre (bass) for booking, konserter og samarbeid.">
+  <meta name="theme-color" content="#212b24">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/bodoni-moda-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/figtree-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    /* Kjører før siden tegnes, så ingenting blinker */
+    (function (d) { d.classList.add("js"); try { var s = sessionStorage; if (s.getItem("os-curtain") || (!s.getItem("os-visited") && !/(\/|index(\.html)?)$/.test(location.pathname))) d.classList.add("is-arriving"); } catch (e) {} })(document.documentElement);
+  </script>
+</head>
+<body data-page="kontakt">
+
+<main>
+  <section class="page-hero" style="padding-bottom:var(--pad)">
+    <canvas class="strings" data-strings="5" data-on="h1" data-idle="4" data-alpha=".4"></canvas>
+    <div class="wrap contact">
+      <div class="oe"><div class="oe__photo"><img src="img/portrett.jpg" alt="Øystein Skre" style="object-position:50% 50%"></div></div>
+      <div>
+        <h1 class="split" data-by="char">Øystein Skre</h1>
+        <div data-stagger=".1">
+          <div class="contact-line"><b>E-post</b><div><a data-email href="#"></a><button class="copy-btn" data-copy="email">Kopier</button></div></div>
+          <div class="contact-line"><b>Telefon</b><div><a data-phone href="#"></a></div></div>
+          <div class="contact-line"><b>Stemmetype</b><div><em style="font-style:normal"><span class="trio"><span>Bass</span><i class="o" aria-hidden="true"></i><span>Operasanger</span><i class="o" aria-hidden="true"></i><span>Solist</span></span></em></div></div>
+          <div style="margin-top:14px"><div data-socials></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section before-arch">
+    <div class="wrap duo">
+      <div data-stagger=".1">
+        <span class="kicker">Skriv til meg</span>
+        <h2 class="display" style="margin-bottom:.45em">Kontakt</h2>
+        <p>Spørsmål om konserter, booking, samarbeid eller presse? Send en melding, så svarer jeg så raskt jeg kan.</p>
+        <p class="muted">For bryllup, begravelser, selskap og konserter kan du også bruke <a class="inline-link" href="booking.html#foresporsel">bookingskjemaet</a>, som ber om dato, sted og anledning.</p>
+        <div class="btn-row">
+          <a class="btn" data-email href="#">Send e-post</a>
+          <a class="btn btn--line" data-phone href="#">Ring</a>
+        </div>
+      </div>
+      <div class="reveal">
+        <form class="form" data-form="Henvendelse fra nettsiden" novalidate>
+          <div class="field"><input id="k-navn" name="navn" placeholder=" " required autocomplete="name"><label for="k-navn">Navn *</label></div>
+          <div class="field"><input id="k-epost" name="epost" type="email" placeholder=" " required autocomplete="email"><label for="k-epost">E-post *</label></div>
+          <div class="field full"><input id="k-emne" name="emne" placeholder=" "><label for="k-emne">Emne</label></div>
+          <div class="field full"><textarea id="k-msg" name="melding" placeholder=" " required></textarea><label for="k-msg">Melding *</label></div>
+          <div class="full"><button class="btn" type="submit">Send melding</button></div>
+          <p class="form__status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
